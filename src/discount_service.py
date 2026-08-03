@@ -21,7 +21,7 @@ def calculate_discount(user_type: str, amount: float) -> float:
 
     if user_type == "VIP" and amount > 1000:
         # VIP 用户大额订单折扣
-        return amount * 0.95
+        return amount * 0.9
 
     return amount
 
