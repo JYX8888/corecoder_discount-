@@ -1,0 +1,11 @@
+[project]
+name = "corecoder-demo-repo"
+version = "0.1.0"
+description = "Demo project for CoreCoder multi-agent system"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
