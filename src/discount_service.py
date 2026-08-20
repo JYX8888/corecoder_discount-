@@ -20,8 +20,8 @@ def calculate_discount(user_type: str, amount: float) -> float:
         raise ValueError("订单金额不能为负数")
 
     if user_type == "VIP" and amount > 1000:
-        # VIP 用户大额订单折扣
-        return amount * 0.95
+        # VIP 用户大额订单折扣（9 折，即打 10% 折扣）
+        return amount * 0.9
 
     return amount
 

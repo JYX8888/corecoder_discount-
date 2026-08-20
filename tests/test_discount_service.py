@@ -89,6 +89,14 @@ class TestCalculateDiscount:
         """VIP 用户金额等于 1000 不享受折扣（需严格大于）"""
         assert calculate_discount("VIP", 1000) == 1000
 
+    def test_vip_user_large_order_gets_discount(self):
+        """[回归] VIP 用户大额订单(1200)应享受 9 折优惠 -> 1080（原始 bug 返回 95 折 1140）"""
+        assert calculate_discount("VIP", 1200) == pytest.approx(1080)
+
+    def test_vip_user_just_above_boundary(self):
+        """[回归] VIP 用户金额 1001 应应用 9 折 -> 900.9"""
+        assert calculate_discount("VIP", 1001) == pytest.approx(900.9)
+
     def test_negative_amount_raises_error(self):
         """负数金额应抛出异常"""
         with pytest.raises(ValueError):
@@ -109,6 +117,14 @@ class TestCreateOrder:
         assert order["amount"] == 500
         assert order["discount"] == 0
         assert order["final_price"] == 500
+
+    def test_create_order_vip_user_large_order(self):
+        """[回归] VIP 用户大额订单创建：final_price 1080，discount 120"""
+        order = create_order("ORD002", "bob", 1200, "VIP")
+
+        assert order["amount"] == 1200
+        assert order["final_price"] == pytest.approx(1080)
+        assert order["discount"] == pytest.approx(120)
 
     def test_create_order_default_user_type(self):
         """默认用户类型为 regular"""
